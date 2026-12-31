@@ -1,0 +1,721 @@
+Yes. According to the **Planning Analyst/Coordinator JD**, Excel is one of the key technical requirements. The JD specifically asks for **advanced knowledge of MS Office, particularly Excel**, plus experience manipulating data, producing reports, presenting data in different formats, analysing KPIs/resources/performance/forecasting, and creating accurate daily/weekly/monthly reports.  
+
+So I would prepare for the Excel interview in **three levels: basic, advanced, and practical planning scenarios**.
+
+# Excel Interview Questions for Planning Analyst/Coordinator
+
+## 1. Excel Fundamentals
+
+### Q1. What is Excel and how have you used it?
+
+**Good answer:**
+
+> Excel is a spreadsheet and data-analysis tool that I use to organise, manipulate, analyse and present data. For a planning role, I would use Excel to analyse operational data, compare forecast against actual performance, calculate capacity requirements, prepare reports, create charts and identify trends or exceptions.
+
+---
+
+### Q2. What is the difference between a workbook and a worksheet?
+
+**Answer:**
+
+* **Workbook** = the complete Excel file.
+* **Worksheet** = an individual sheet inside the workbook.
+
+Example:
+
+```text
+Planning_Report.xlsx
+│
+├── Daily Plan
+├── Weekly Plan
+├── Employee Data
+├── Forecast
+└── KPI Dashboard
+```
+
+---
+
+### Q3. What is the difference between relative and absolute cell references?
+
+Example:
+
+```excel
+=A2*B2
+```
+
+is a **relative reference**.
+
+```excel
+=A2*$B$1
+```
+
+uses an **absolute reference** for B1.
+
+`$B$1` remains fixed when the formula is copied.
+
+---
+
+# 2. Excel Formulas — VERY IMPORTANT ⭐⭐⭐⭐⭐
+
+### Q4. What Excel formulas do you know?
+
+For this role, be comfortable with:
+
+```text
+SUM
+AVERAGE
+COUNT
+COUNTA
+COUNTIF
+COUNTIFS
+SUMIF
+SUMIFS
+IF
+IFS
+IFERROR
+XLOOKUP
+VLOOKUP
+INDEX
+MATCH
+MAX
+MIN
+ROUND
+```
+
+Also learn date functions such as:
+
+```text
+TODAY
+NOW
+DAY
+MONTH
+YEAR
+WEEKDAY
+```
+
+---
+
+### Q5. What is the difference between COUNT, COUNTA and COUNTBLANK?
+
+| Function   | Purpose                |
+| ---------- | ---------------------- |
+| COUNT      | Counts numeric cells   |
+| COUNTA     | Counts non-empty cells |
+| COUNTBLANK | Counts blank cells     |
+
+---
+
+### Q6. What is COUNTIF?
+
+`COUNTIF` counts cells meeting one condition.
+
+Example:
+
+```excel
+=COUNTIF(B2:B100,"Picking")
+```
+
+This counts how many records belong to the **Picking** department.
+
+---
+
+### Q7. What is COUNTIFS?
+
+It allows multiple conditions.
+
+Example:
+
+```excel
+=COUNTIFS(B2:B100,"Picking",C2:C100,"Absent")
+```
+
+This can count employees who are in Picking **and** marked absent.
+
+---
+
+### Q8. What is SUMIF?
+
+It adds values based on one condition.
+
+```excel
+=SUMIF(B2:B100,"Picking",D2:D100)
+```
+
+For example, this could calculate total labour hours for the Picking department.
+
+---
+
+### Q9. What is SUMIFS?
+
+It allows multiple conditions.
+
+Example:
+
+```excel
+=SUMIFS(D2:D100,B2:B100,"Picking",C2:C100,"Monday")
+```
+
+This could calculate Monday's labour hours for Picking.
+
+---
+
+# 3. IF Formula ⭐⭐⭐⭐⭐
+
+### Q10. How would you use IF in a planning report?
+
+Suppose:
+
+* Required hours = 500
+* Available hours = 450
+
+You could use:
+
+```excel
+=IF(B2<C2,"Capacity Shortage","Capacity Available")
+```
+
+This automatically identifies a capacity problem.
+
+A more useful planning formula could be:
+
+```excel
+=IF(Available_Hours<Required_Hours,"SHORTAGE","OK")
+```
+
+---
+
+### Q11. What is IFERROR and why would you use it?
+
+Example:
+
+```excel
+=IFERROR(A2/B2,0)
+```
+
+It prevents an error such as `#DIV/0!` from appearing in a report.
+
+For management reporting, this helps keep reports clean and understandable.
+
+---
+
+# 4. VLOOKUP / XLOOKUP ⭐⭐⭐⭐⭐
+
+### Q12. What is VLOOKUP?
+
+VLOOKUP searches for a value in the first column of a range and returns information from another column.
+
+Example:
+
+```excel
+=VLOOKUP(A2,EmployeeData!A:D,4,FALSE)
+```
+
+You could use it to find an employee's department, shift or other information from a master employee table.
+
+---
+
+### Q13. What is XLOOKUP?
+
+XLOOKUP is a more flexible lookup function.
+
+Example:
+
+```excel
+=XLOOKUP(A2,EmployeeData!A:A,EmployeeData!D:D,"Not Found")
+```
+
+It searches for the employee ID and returns the corresponding information.
+
+---
+
+### Q14. XLOOKUP vs VLOOKUP?
+
+| XLOOKUP                      | VLOOKUP                     |
+| ---------------------------- | --------------------------- |
+| More flexible                | More traditional            |
+| Can search left/right        | Normally looks to the right |
+| Can specify not-found result | Usually requires IFERROR    |
+| Easier to maintain           | Can be less flexible        |
+
+For an interview, don't simply say **"XLOOKUP is better."** Explain the functional differences.
+
+---
+
+# 5. INDEX + MATCH
+
+### Q15. What is INDEX/MATCH?
+
+It combines:
+
+```excel
+INDEX()
+```
+
+and
+
+```excel
+MATCH()
+```
+
+to find and return data.
+
+Example:
+
+```excel
+=INDEX(D2:D100,MATCH(A2,A2:A100,0))
+```
+
+You should understand it even if you mainly use XLOOKUP.
+
+---
+
+# 6. Pivot Tables ⭐⭐⭐⭐⭐
+
+### Q16. What is a Pivot Table?
+
+**Answer:**
+
+> A Pivot Table is an Excel tool used to quickly summarise and analyse large datasets. In this role, I could use it to analyse labour hours, productivity, workload, performance and forecast versus actual results by day, department or shift.
+
+---
+
+### Q17. How would you create a Pivot Table?
+
+Basic process:
+
+```text
+Select Data
+     ↓
+Insert
+     ↓
+PivotTable
+     ↓
+Select Data Range
+     ↓
+Choose Rows
+     ↓
+Choose Columns
+     ↓
+Choose Values
+     ↓
+Apply Filters
+```
+
+---
+
+### Q18. Give an example of a Pivot Table you might create for this job.
+
+Suppose you have:
+
+| Date | Department | Employee | Hours | Orders | Productivity |
+| ---- | ---------- | -------- | ----: | -----: | -----------: |
+| Mon  | Picking    | John     |     8 |     80 |           10 |
+| Mon  | Picking    | David    |     8 |     72 |            9 |
+| Mon  | Packing    | Sarah    |     8 |     64 |            8 |
+
+You could create:
+
+**Rows:** Department
+**Columns:** Date
+**Values:** Labour Hours / Orders
+**Filters:** Shift
+
+This would provide a quick operational summary.
+
+---
+
+# 7. Excel Charts ⭐⭐⭐⭐
+
+### Q19. Which charts would you use for operational reporting?
+
+Know:
+
+* Column chart
+* Bar chart
+* Line chart
+* Pie chart
+* Combo chart
+
+For planning, **line charts and column charts** are particularly useful for showing trends and comparisons.
+
+---
+
+### Q20. How would you show Forecast vs Actual?
+
+You could create a column or line chart:
+
+```text
+          Forecast     Actual
+
+Monday       5,000       4,800
+Tuesday      5,500       5,700
+Wednesday    5,200       5,100
+Thursday     6,000       6,300
+```
+
+The chart makes it easier for managers to see where actual workload differs from forecast.
+
+---
+
+# 8. Conditional Formatting ⭐⭐⭐⭐
+
+### Q21. What is Conditional Formatting?
+
+It automatically changes the appearance of cells based on rules.
+
+For example:
+
+```text
+Capacity Status
+
+SHORTAGE  → Highlight
+OK        → Normal
+```
+
+You could use it to identify:
+
+* Low productivity
+* High absence
+* Capacity shortages
+* Forecast variances
+* Missed targets
+
+---
+
+# 9. Data Validation
+
+### Q22. What is Data Validation?
+
+Data Validation controls what users can enter into cells.
+
+For example, a Shift column could contain:
+
+```text
+Morning
+Afternoon
+Night
+```
+
+instead of allowing inconsistent entries such as:
+
+```text
+Morn
+Morning Shift
+AM
+morning
+```
+
+This improves data quality.
+
+---
+
+# 10. Sorting & Filtering
+
+### Q23. How would you filter employees who are absent?
+
+Use:
+
+**Data → Filter → Status → Absent**
+
+Then you can analyse the affected employees.
+
+---
+
+### Q24. How would you identify the top-performing departments?
+
+You could:
+
+1. Calculate productivity.
+2. Sort descending.
+3. Create a Pivot Table.
+4. Create a chart.
+5. Compare against target.
+
+---
+
+# 11. Data Cleaning ⭐⭐⭐⭐⭐
+
+### Q25. How would you clean a large Excel dataset?
+
+Mention:
+
+* Remove duplicates
+* Find blanks
+* Correct inconsistent formats
+* Standardise dates
+* Check incorrect values
+* Validate employee IDs
+* Remove unnecessary spaces
+* Use `TRIM`
+* Use filters
+* Use conditional formatting
+* Check formulas
+* Compare totals against source data
+
+This is very relevant because the JD requires manipulating and analysing operational data and introducing accuracy checks.  
+
+---
+
+# 12. Practical Planning Excel Questions ⭐⭐⭐⭐⭐
+
+These are **very likely types of questions** for this position because the job involves building daily/weekly plans, capacity planning and reporting. 
+
+### Q26. You have 500 required labour hours and only 450 available hours. How would you identify the gap?
+
+Formula:
+
+```excel
+=Required_Hours-Available_Hours
+```
+
+Result:
+
+```text
+500 - 450 = 50 hours shortage
+```
+
+Then you would investigate possible solutions.
+
+---
+
+### Q27. How would you calculate productivity?
+
+A simple example:
+
+```text
+Productivity = Output / Labour Hours
+```
+
+If employees process 4,000 orders using 400 labour hours:
+
+```text
+4,000 / 400 = 10 orders per labour hour
+```
+
+---
+
+### Q28. How would you calculate capacity utilisation?
+
+A simple calculation is:
+
+```text
+Capacity Utilisation =
+Used Capacity / Available Capacity × 100
+```
+
+Example:
+
+```text
+450 / 500 × 100 = 90%
+```
+
+---
+
+### Q29. Forecast = 10,000 orders but actual = 11,500. How would you analyse this?
+
+Calculate variance:
+
+```text
+Actual - Forecast
+```
+
+```text
+11,500 - 10,000 = 1,500
+```
+
+Percentage variance:
+
+```text
+(Actual - Forecast) / Forecast × 100
+```
+
+= **15% above forecast**.
+
+Then investigate why the difference occurred.
+
+---
+
+### Q30. How would you compare planned hours against actual hours?
+
+Create:
+
+```text
+Variance = Actual Hours - Planned Hours
+```
+
+Then:
+
+```text
+Positive variance → More hours used
+Negative variance → Fewer hours used
+```
+
+You could use Conditional Formatting to highlight significant variances.
+
+---
+
+# 13. Advanced Excel Questions
+
+### Q31. What is Power Query?
+
+Power Query is used to:
+
+* Import data
+* Clean data
+* Transform data
+* Combine datasets
+* Refresh reports
+
+For a planning role handling recurring reports, it can reduce repetitive manual work.
+
+---
+
+### Q32. What is a dashboard?
+
+A dashboard is a visual summary of important business information.
+
+For this role, a dashboard might contain:
+
+```text
+┌─────────────────────────────────────┐
+│        WEEKLY PLANNING DASHBOARD    │
+├────────────┬────────────┬───────────┤
+│ Forecast   │ Actual     │ Variance  │
+├────────────┼────────────┼───────────┤
+│ Required   │ Available  │ Capacity  │
+│ Hours      │ Hours      │ Gap       │
+├────────────┴────────────┴───────────┤
+│ Productivity Trend                  │
+│ Forecast vs Actual Chart             │
+│ Absence / Annual Leave               │
+│ Key Risks & Actions                  │
+└─────────────────────────────────────┘
+```
+
+This aligns closely with the JD's requirement to present data consistently, including **commentary and graphical data**, and to develop planning reporting tools.  
+
+---
+
+# 14. Excel Practical Test — VERY IMPORTANT
+
+For this job, I would also expect the possibility of an **Excel assessment**.
+
+You may receive a dataset like:
+
+| Employee ID | Department | Shift | Hours | Orders | Forecast | Actual |
+| ----------- | ---------- | ----- | ----: | -----: | -------: | -----: |
+| E001        | Picking    | AM    |     8 |     80 |       75 |     80 |
+| E002        | Picking    | PM    |     8 |     72 |       80 |     72 |
+| E003        | Packing    | AM    |     8 |     90 |       85 |     90 |
+
+You could be asked to:
+
+### Task 1
+
+Calculate productivity.
+
+```excel
+=Orders/Hours
+```
+
+### Task 2
+
+Calculate forecast variance.
+
+```excel
+=Actual-Forecast
+```
+
+### Task 3
+
+Calculate variance percentage.
+
+```excel
+=(Actual-Forecast)/Forecast
+```
+
+### Task 4
+
+Identify capacity shortages.
+
+```excel
+=IF(Available<Required,"SHORTAGE","OK")
+```
+
+### Task 5
+
+Create a Pivot Table.
+
+Analyse:
+
+* Department
+* Shift
+* Hours
+* Orders
+* Productivity
+
+### Task 6
+
+Create a chart.
+
+Show:
+
+**Forecast vs Actual**
+
+### Task 7
+
+Apply Conditional Formatting.
+
+Highlight:
+
+* Negative performance
+* Large variances
+* Capacity shortages
+
+### Task 8
+
+Create a management summary.
+
+For example:
+
+> **Forecast:** 10,000 orders
+> **Actual:** 11,500 orders
+> **Variance:** +1,500
+> **Variance %:** +15%
+> **Capacity:** 92%
+> **Risk:** Additional labour requirement
+
+---
+
+# ⭐ Excel Topics You Should Master Before the Interview
+
+Based specifically on this JD, prioritize them like this:
+
+| Priority | Excel Skill            |
+| -------- | ---------------------- |
+| ⭐⭐⭐⭐⭐    | Pivot Tables           |
+| ⭐⭐⭐⭐⭐    | XLOOKUP/VLOOKUP        |
+| ⭐⭐⭐⭐⭐    | IF/IFERROR             |
+| ⭐⭐⭐⭐⭐    | SUMIFS/COUNTIFS        |
+| ⭐⭐⭐⭐⭐    | Data cleaning          |
+| ⭐⭐⭐⭐⭐    | Charts                 |
+| ⭐⭐⭐⭐⭐    | Conditional Formatting |
+| ⭐⭐⭐⭐⭐    | Forecast vs Actual     |
+| ⭐⭐⭐⭐⭐    | Capacity calculations  |
+| ⭐⭐⭐⭐     | Excel Tables           |
+| ⭐⭐⭐⭐     | INDEX/MATCH            |
+| ⭐⭐⭐⭐     | Date functions         |
+| ⭐⭐⭐⭐     | Dashboard creation     |
+| ⭐⭐⭐      | Power Query            |
+| ⭐⭐⭐      | Data Validation        |
+| ⭐⭐⭐      | Basic Macros/VBA       |
+
+The JD does **not specifically mention VBA/macros**, so I would prioritize the areas above rather than spending significant preparation time on VBA. The documented requirement is advanced Excel plus data manipulation, analysis, reporting and presentation.  
+
+### 🎯 Most important interview exercise to practice
+
+Practice creating an **Excel Planning Dashboard** containing:
+
+**Forecast → Actual → Variance → Required Labour → Available Labour → Capacity Gap → Productivity → Absence → Risks → Actions**
+
+If you can confidently build and explain that workbook, you will be covering a large portion of the Excel responsibilities described in this JD.
